@@ -102,19 +102,19 @@ pyinstaller --noconfirm --clean --onefile --noconsole --name NeonRace2D main.py
 
 ## Ejecutables ya compilados (Linux y Windows)
 
-Cada vez que se sube un cambio, **GitHub Actions** compila el juego en Linux y en Windows con PyInstaller. Los binarios se publican en la página de releases:
+Cada vez que se sube un cambio, **GitHub Actions** compila el juego en Linux y en Windows con PyInstaller (`.github/workflows/build.yml`). Los binarios de la versión publicada están en:
 
 **https://github.com/Ajt223/neon-race-2d/releases/latest**
 
-- **Windows:** `NeonRace2D.exe` (un solo archivo, sin consola). Se descarga y se ejecuta con doble clic; no requiere instalar Python.
-- **Linux:** `NeonRace2D` (un solo archivo). Después de descargarlo:
+- **Windows:** [`NeonRace2D.exe`](https://github.com/Ajt223/neon-race-2d/releases/download/v1.1.0/NeonRace2D.exe) (un solo archivo, sin consola). Se descarga y se ejecuta con doble clic; no requiere instalar Python.
+- **Linux:** [`NeonRace2D-linux-x86_64`](https://github.com/Ajt223/neon-race-2d/releases/download/v1.1.0/NeonRace2D-linux-x86_64) o el [`tar.gz`](https://github.com/Ajt223/neon-race-2d/releases/download/v1.1.0/NeonRace2D-linux-x86_64.tar.gz). Después de descargarlo:
 
   ```bash
-  chmod +x NeonRace2D
-  ./NeonRace2D
+  chmod +x NeonRace2D-linux-x86_64
+  ./NeonRace2D-linux-x86_64
   ```
 
-> Los binarios se generan de forma nativa en cada sistema mediante `.github/workflows/build.yml`, porque PyInstaller no puede cross-compilar desde Linux a Windows.
+> Los binarios se generan de forma nativa en cada sistema, porque PyInstaller no puede cross-compilar desde Linux a Windows.
 
 ## Compatibilidad
 
