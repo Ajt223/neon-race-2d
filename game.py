@@ -151,9 +151,10 @@ class Game:
         self.is_host = True
         self.conn: net.Server | net.Client | None = None
         self.net_error = ""
-        self.lobby_ip = "127.0.0.1"
+        self.lobby_ip = ""
         self.lobby_port = "5000"
         self.lobby_field = 0  # 0 ip, 1 port
+        self.host_ips: list[str] = []
         self.snap_timer = 0.0
         self.last_net = 0.0
         self.multi_result = ""  # winner text
@@ -322,6 +323,7 @@ class Game:
         self.local_pid = 1
         self.mode = 2
         self.lobby_port = str(srv.port)
+        self.host_ips = net.local_ipv4_addresses()
         self.net_error = "Esperando jugador 2..."
         self.state = State.WAITING
         self.last_net = time.time()
@@ -334,7 +336,13 @@ class Game:
         except ValueError:
             self.net_error = "Puerto inválido"
             return
-        host = self.lobby_ip.strip() or "127.0.0.1"
+        host = self.lobby_ip.strip()
+        if not host:
+            self.net_error = (
+                "Escribe la IP local del anfitrión (ej. 192.168.1.10). "
+                "No uses 127.0.0.1: esa es tu propia PC."
+            )
+            return
         self.close_net()
         cli = net.Client()
         cli.connect(host, port)
@@ -342,7 +350,7 @@ class Game:
         self.is_host = False
         self.local_pid = 2
         self.mode = 2
-        self.net_error = "Conectando..."
+        self.net_error = f"Conectando a {host}:{port}..."
         self.state = State.CONNECTING
         self.last_net = time.time()
 
@@ -398,6 +406,7 @@ class Game:
 
     def return_menu(self):
         self.close_net()
+        self.host_ips = []
         self.mode = 1
         self.state = State.MENU
 

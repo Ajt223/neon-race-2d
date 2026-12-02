@@ -47,9 +47,9 @@ class Renderer:
         elif game.state == State.LOBBY:
             self._draw_lobby(game)
         elif game.state == State.WAITING:
-            self._draw_center_lines(["Servidor LAN", f"Puerto: {game.lobby_port}", game.net_error or "Esperando jugador 2...", "ESC: volver"])
+            self._draw_waiting(game)
         elif game.state == State.CONNECTING:
-            self._draw_center_lines(["Conectando...", f"{game.lobby_ip}:{game.lobby_port}", game.net_error, "ESC: volver"])
+            self._draw_connecting(game)
         elif game.state == State.PLAYING:
             self._draw_hud(game)
             self._draw_emojis(game)
@@ -176,17 +176,47 @@ class Renderer:
     def _draw_lobby(self, game):
         ip_mark = "<" if game.lobby_field == 0 else " "
         pt_mark = "<" if game.lobby_field == 1 else " "
+        ip_texto = game.lobby_ip or "(IP del anfitrión)"
         lines = [
             "MULTIJUGADOR LAN",
             "",
-            f"IP anfitrión: {game.lobby_ip} {ip_mark}",
+            f"IP anfitrión: {ip_texto} {ip_mark}",
             f"Puerto:       {game.lobby_port} {pt_mark}",
             "",
             "TAB/↑↓: cambiar campo  H: host  J: unirse",
+            "En el host: comparte la IP que aparece al crear.",
             "ESC: volver",
             "",
-            game.net_error or "Host crea partida, cliente se une con IP:puerto",
+            game.net_error or "Host pulsa H. Cliente escribe la IP del host y pulsa J.",
             f"Emojis en partida: teclas 1-4 ({' '.join(EMOJIS)})",
+        ]
+        self._draw_center_lines(lines)
+
+    def _draw_waiting(self, game):
+        ips = game.host_ips[:3] if game.host_ips else ["(no se detectó IP de LAN)"]
+        lines = ["SERVIDOR LAN (Jugador 1)", ""]
+        for ip in ips:
+            lines.append(f"Tu IP: {ip}")
+        lines.extend([
+            f"Puerto: {game.lobby_port}",
+            "",
+            "Pásale estos datos al Jugador 2.",
+            "Firewall: permite el juego en redes privadas.",
+            game.net_error or "Esperando jugador 2...",
+            "ESC: volver",
+        ])
+        self._draw_center_lines(lines)
+
+    def _draw_connecting(self, game):
+        destino = f"{game.lobby_ip}:{game.lobby_port}"
+        lines = [
+            "CONECTANDO...",
+            destino,
+            "",
+            game.net_error or "Estableciendo conexión...",
+            "",
+            "Si falla: verifica la IP, el puerto y el Firewall del host.",
+            "ESC: volver",
         ]
         self._draw_center_lines(lines)
 

@@ -7,6 +7,7 @@ main.py, game.py, render.py, net.py  -> codigo del juego
 requirements.txt                     -> dependencia (pygame)
 INICIAR_WINDOWS.bat                  -> lanzador automatico
 CREAR_EXE_WINDOWS.bat                -> crea dist\NeonRace2D.exe
+PERMITIR_FIREWALL_WINDOWS.bat        -> abre el puerto en el Firewall
 README.md                            -> documentacion completa
 
 OPCION 1: JUGAR DIRECTAMENTE
@@ -29,12 +30,28 @@ LAN (2 JUGADORES)
 -----------------
 - Ambos PCs en la misma red local.
 - Jugador 1: en el menu elige Multijugador LAN, escribe un puerto
-  (ej. 5000), pulsa H para crear la partida y comparte su IP local.
+  (ej. 5000) y pulsa H. En la pantalla siguiente aparecera:
+      Tu IP: 192.168.x.x
+      Puerto: 5000
+  Comparte ESA IP y ESE puerto con el otro jugador.
 - Jugador 2: elige Multijugador LAN, escribe la IP del jugador 1
-  y el mismo puerto, pulsa J para unirse.
+  (NO uses 127.0.0.1) y el mismo puerto, pulsa J para unirse.
 - Si Windows Firewall pregunta, permite el acceso en redes privadas.
+  Tambien puedes ejecutar PERMITIR_FIREWALL_WINDOWS.bat como
+  administrador para crear la regla automaticamente.
 - En partida: flechas izquierda/derecha para mover.
 - Emojis: teclas 1, 2, 3 y 4.
+
+SI SALE "CONNECTION REFUSED" / CONEXION RECHAZADA
+-------------------------------------------------
+1. La IP es incorrecta o pusiste 127.0.0.1 (esa es tu propia PC).
+   Usa la IP que muestra el host al crear la partida.
+2. El puerto no coincide en ambos PCs.
+3. El host cancelo la espera o cerro el juego.
+4. El Firewall de Windows del host esta bloqueando la conexion.
+   Ejecuta PERMITIR_FIREWALL_WINDOWS.bat como administrador.
+5. Comprueba la red con:  ping 192.168.x.x
+6. Evita WiFi de invitados, VPN o redes distintas.
 
 PUNTUACION
 ----------

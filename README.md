@@ -76,8 +76,26 @@ Incluido en el ZIP `NeonRace2D-Windows.zip`. El lanzador:
 ### Notas para LAN en Windows (Firewall)
 
 - El host y el cliente deben estar en la misma red local.
-- En el equipo **host**, Windows puede mostrar un aviso del Firewall al abrir el puerto: permite el acceso en **redes privadas**. Si no aparece o hay bloqueo, crea una regla de entrada para `python.exe` o para el puerto TCP elegido (por defecto el que indiques en el lobby, ej. `5000`) en **Firewall de Windows Defender con seguridad avanzada**.
-- El cliente debe introducir la IP local del host (ej. `192.168.x.x`) y el mismo puerto.
+- En el equipo **host**, Windows puede mostrar un aviso del Firewall al abrir el puerto: permite el acceso en **redes privadas**. Si no aparece o hay bloqueo, ejecuta `PERMITIR_FIREWALL_WINDOWS.bat` como administrador (crea las reglas para `NeonRace2D.exe` y el puerto TCP `5000`).
+- El cliente debe introducir la **IP local del host** (ej. `192.168.x.x`) y el mismo puerto.
+
+### Solución de problemas: "Connection refused" / conexión rechazada
+
+1. **No uses `127.0.0.1` en el cliente.** Esa dirección apunta a tu propia PC. Debes escribir la IP del host, por ejemplo `192.168.1.25`.
+2. En el host, al pulsar `H` aparece en pantalla **`Tu IP: ...`**. Comparte exactamente esa IP y el puerto con el otro jugador.
+3. Verifica que ambos PCs estén en la **misma red WiFi/LAN** (evita WiFi de invitados, VPN o redes distintas).
+4. Usa el **mismo puerto** en ambos (por defecto `5000`).
+5. En el host, permite el juego en el Firewall de Windows para **redes privadas**. También puedes ejecutar `PERMITIR_FIREWALL_WINDOWS.bat` como administrador.
+6. Para comprobar conectividad, desde el cliente ejecuta:
+
+   ```powershell
+   ping 192.168.1.25
+   ```
+
+   Si el ping falla, el problema es de red, no del juego.
+7. Si el host tiene varias IPs (WiFi, Ethernet, VirtualBox, WSL), prueba con la que corresponda a la red activa, normalmente la que empieza por `192.168.` o `10.`.
+
+> "Connection refused" significa que la IP respondió pero **no había nadie escuchando en ese puerto**. Casi siempre es una IP equivocada (frecuentemente `127.0.0.1`), un puerto distinto o el Firewall bloqueando.
 
 ### Generar el ejecutable `.exe` (Windows)
 

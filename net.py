@@ -15,6 +15,38 @@ from typing import Any
 Message = dict[str, Any]
 
 
+def local_ipv4_addresses() -> list[str]:
+    """Devuelve las IPv4 locales no loopback, con la principal primero.
+
+    Se usa para mostrarle al anfitrión qué IP debe compartir con el otro PC.
+    """
+    encontradas: list[str] = []
+
+    def agregar(ip: str) -> None:
+        if ip and not ip.startswith("127.") and ip != "0.0.0.0" and ip not in encontradas:
+            encontradas.append(ip)
+
+    # La ruta por defecto suele dar la IP de la interfaz activa (WiFi/Ethernet).
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            s.connect(("8.8.8.8", 80))
+            agregar(s.getsockname()[0])
+        finally:
+            s.close()
+    except OSError:
+        pass
+
+    # Respaldo: todas las IPv4 asociadas al nombre del equipo.
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            agregar(info[4][0])
+    except OSError:
+        pass
+
+    return encontradas
+
+
 def _encode(msg: Message) -> bytes:
     return (json.dumps(msg, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
 
@@ -181,8 +213,29 @@ class Client:
                 s.connect((host, port))
             except OSError as e:
                 s.close()
-                if not self._closed.is_set():
-                    self.inbox.put({"type": "_error", "message": f"No se pudo conectar: {e}"})
+                if self._closed.is_set():
+                    return
+                codigo = getattr(e, "winerror", None) or getattr(e, "errno", None)
+                if isinstance(e, socket.gaierror) or codigo in (11001, -2):
+                    mensaje = (
+                        f"Dirección inválida: {host}. "
+                        "Escribe la IP local del anfitrión (ej. 192.168.1.10)."
+                    )
+                elif isinstance(e, (socket.timeout, TimeoutError)) or codigo in (10060, 110):
+                    mensaje = (
+                        f"Tiempo de espera agotado al conectar a {host}:{port}. "
+                        "Verifica que el host siga esperando, que ambos estén en la misma "
+                        "red y que el Firewall permita el juego."
+                    )
+                elif isinstance(e, ConnectionRefusedError) or codigo in (10061, 111):
+                    mensaje = (
+                        f"Conexión rechazada en {host}:{port}. "
+                        "El host no está escuchando en esa IP/puerto, la IP es incorrecta "
+                        "o el Firewall de Windows está bloqueando la conexión."
+                    )
+                else:
+                    mensaje = f"No se pudo conectar a {host}:{port}: {e}"
+                self.inbox.put({"type": "_error", "message": mensaje})
                 return
             if self._closed.is_set():
                 s.close()
