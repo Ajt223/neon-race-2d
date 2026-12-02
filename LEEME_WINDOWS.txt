@@ -1,0 +1,49 @@
+NEON RACE 2D - GUIA RAPIDA PARA WINDOWS
+======================================
+
+CONTENIDO
+---------
+main.py, game.py, render.py, net.py  -> codigo del juego
+requirements.txt                     -> dependencia (pygame)
+INICIAR_WINDOWS.bat                  -> lanzador automatico
+CREAR_EXE_WINDOWS.bat                -> crea dist\NeonRace2D.exe
+README.md                            -> documentacion completa
+
+OPCION 1: JUGAR DIRECTAMENTE
+----------------------------
+1. Instala Python 3.10 o superior: https://www.python.org/downloads/
+   IMPORTANTE: marca "Add Python to PATH".
+2. Descomprime este ZIP en una carpeta.
+3. Haz doble clic en INICIAR_WINDOWS.bat.
+   La primera vez crea .venv e instala pygame automaticamente.
+
+OPCION 2: CREAR UN .EXE PARA COMPARTIR
+--------------------------------------
+1. Haz doble clic en CREAR_EXE_WINDOWS.bat.
+2. Espera a que termine. Se generara:
+      dist\NeonRace2D.exe
+3. Copia ese .exe a cualquier PC Windows y ejecutalo.
+   No necesita Python instalado.
+
+LAN (2 JUGADORES)
+-----------------
+- Ambos PCs en la misma red local.
+- Jugador 1: en el menu elige Multijugador LAN, escribe un puerto
+  (ej. 5000), pulsa H para crear la partida y comparte su IP local.
+- Jugador 2: elige Multijugador LAN, escribe la IP del jugador 1
+  y el mismo puerto, pulsa J para unirse.
+- Si Windows Firewall pregunta, permite el acceso en redes privadas.
+- En partida: flechas izquierda/derecha para mover.
+- Emojis: teclas 1, 2, 3 y 4.
+
+PUNTUACION
+----------
+- Modo local: 1000 puntos por minuto (continuo).
+- Turbo recogido: +800 puntos.
+- Escudo recogido: +500 puntos.
+- Multijugador: cada choque sin escudo resta 600 puntos.
+
+NOTA
+----
+Un .exe sin firma digital puede mostrar el aviso de Windows SmartScreen.
+Pulsa "Mas informacion" y luego "Ejecutar de todas formas".
