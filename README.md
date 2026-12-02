@@ -100,6 +100,22 @@ pyinstaller --noconfirm --clean --onefile --noconsole --name NeonRace2D main.py
 >
 > Al ejecutar un `.exe` sin firma digital, Windows SmartScreen puede mostrar un aviso. Es normal en ejecutables caseros; pulsa "Más información" → "Ejecutar de todas formas".
 
+## Ejecutables ya compilados (Linux y Windows)
+
+Cada vez que se sube un cambio, **GitHub Actions** compila el juego en Linux y en Windows con PyInstaller. Los binarios se publican en la página de releases:
+
+**https://github.com/Ajt223/neon-race-2d/releases/latest**
+
+- **Windows:** `NeonRace2D.exe` (un solo archivo, sin consola). Se descarga y se ejecuta con doble clic; no requiere instalar Python.
+- **Linux:** `NeonRace2D` (un solo archivo). Después de descargarlo:
+
+  ```bash
+  chmod +x NeonRace2D
+  ./NeonRace2D
+  ```
+
+> Los binarios se generan de forma nativa en cada sistema mediante `.github/workflows/build.yml`, porque PyInstaller no puede cross-compilar desde Linux a Windows.
+
 ## Compatibilidad
 
 - Rutas manejadas sin asumir separadores de Unix; si se agregan archivos externos, usar `pathlib.Path` y `encoding="utf-8"`.

@@ -1,0 +1,57 @@
+name: Build executables
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "**.py"
+      - "requirements.txt"
+      - ".github/workflows/build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: NeonRace2D-Windows
+          - os: ubuntu-latest
+            artifact: NeonRace2D-Linux
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Build Windows executable
+        if: runner.os == 'Windows'
+        run: python -m PyInstaller --noconfirm --clean --onefile --noconsole --name NeonRace2D main.py
+
+      - name: Build Linux executable
+        if: runner.os == 'Linux'
+        run: python -m PyInstaller --noconfirm --clean --onefile --name NeonRace2D main.py
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            dist/NeonRace2D.exe
+            dist/NeonRace2D
+          if-no-files-found: error
