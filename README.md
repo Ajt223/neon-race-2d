@@ -124,8 +124,8 @@ Cada vez que se sube un cambio, **GitHub Actions** compila el juego en Linux y e
 
 **https://github.com/Ajt223/neon-race-2d/releases/latest**
 
-- **Windows:** [`NeonRace2D.exe`](https://github.com/Ajt223/neon-race-2d/releases/download/v1.1.0/NeonRace2D.exe) (un solo archivo, sin consola). Se descarga y se ejecuta con doble clic; no requiere instalar Python.
-- **Linux:** [`NeonRace2D-linux-x86_64`](https://github.com/Ajt223/neon-race-2d/releases/download/v1.1.0/NeonRace2D-linux-x86_64) o el [`tar.gz`](https://github.com/Ajt223/neon-race-2d/releases/download/v1.1.0/NeonRace2D-linux-x86_64.tar.gz). Después de descargarlo:
+- **Windows:** [`NeonRace2D.exe`](https://github.com/Ajt223/neon-race-2d/releases/download/v1.2.0/NeonRace2D.exe) (un solo archivo, sin consola). Se descarga y se ejecuta con doble clic; no requiere instalar Python.
+- **Linux:** [`NeonRace2D-linux-x86_64`](https://github.com/Ajt223/neon-race-2d/releases/download/v1.2.0/NeonRace2D-linux-x86_64) o el [`tar.gz`](https://github.com/Ajt223/neon-race-2d/releases/download/v1.2.0/NeonRace2D-linux-x86_64.tar.gz). Después de descargarlo:
 
   ```bash
   chmod +x NeonRace2D-linux-x86_64
